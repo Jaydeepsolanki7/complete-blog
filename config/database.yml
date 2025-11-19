@@ -1,0 +1,23 @@
+# config/database.yml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost
+  username: postgres
+  password: postgres
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: blog_app_development
+
+test:
+  <<: *default
+  database: blog_app_test
+
+production:
+  <<: *default
+  database: blog_app_production
+  username: <%= ENV["PG_USERNAME"] || "postgres" %>
+  password: <%= ENV["PG_PASSWORD"] || "postgres" %>
+  host: <%= ENV["PG_HOST"] || "localhost" %>
